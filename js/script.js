@@ -26,6 +26,7 @@ var currentImage = "";
 
 displayContacts();
 
+
 function addContact() {
   var contact = {
     name: cNameIn.value.trim(),
@@ -103,6 +104,7 @@ function toggleEmergency(index) {
   displayContacts();
 }
 
+
 function openAddForm() {
   clearForm();
   bootstrapModal.show();
@@ -133,17 +135,15 @@ function showPreview() {
   if (currentImage == "") {
     previewElm.innerHTML = `<i class="fa-solid fa-user"></i>`;
   } else {
-    previewElm.innerHTML = `<img src="${currentImage}" alt="">`;
+    previewElm.innerHTML = `<img src="${currentImage}" alt="" onerror="this.outerHTML='<i class=&quot;fa-solid fa-user&quot;></i>'">`;
   }
 }
 
 cPhotoIn.addEventListener("change", function () {
-  var reader = new FileReader();
-  reader.onload = function () {
-    currentImage = reader.result;
+  if (cPhotoIn.files.length > 0) {
+    currentImage = "./images/" + cPhotoIn.files[0].name;
     showPreview();
-  };
-  reader.readAsDataURL(cPhotoIn.files[0]);
+  }
 });
 
 formElm.addEventListener("submit", function (e) {
@@ -160,6 +160,7 @@ formElm.addEventListener("submit", function (e) {
     return;
   }
 
+  
   for (var i = 0; i < contacts.length; i++) {
     if (i != currentIndex && contacts[i].phone == cPhoneIn.value.trim()) {
       Swal.fire({ icon: "error", title: "Duplicate Phone Number", text: "This number already belongs to " + contacts[i].name });
@@ -200,6 +201,7 @@ function validate(alertElmID, inputID, pattern) {
   return true;
 }
 
+
 function getAvatar(c, size, withBadges) {
   var words = c.name.trim().split(" ");
   var letters = words[0].charAt(0);
@@ -208,7 +210,7 @@ function getAvatar(c, size, withBadges) {
   }
   var inner = letters.toUpperCase();
   if (c.image) {
-    inner = `<img src="${c.image}" alt="">`;
+    inner = `<img src="${c.image}" alt="" onerror="this.outerHTML='${letters.toUpperCase()}'">`;
   }
   var badges = "";
   if (withBadges && c.isEmergency) {
@@ -314,6 +316,7 @@ function getCard(c, i) {
     </div>
   </div>`;
 }
+
 
 function displaySide(key, cls, bigId, smallId, emptyText) {
   var big = "";
